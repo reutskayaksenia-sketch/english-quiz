@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Quiz</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #fdf6ec;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+}
+
+.quiz {
+    max-width: 800px;
+    margin: auto;
+}
+
+.question {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #e8a020;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #cf8715;
+}
+
+.result {
+    text-align: center;
+    font-size: 20px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>English Quiz</h1>
+
+<div class="quiz">
+
+<div class="question">
+<p>1. At first, only a handful of people attended, but once one eminent scientist agreed to speak, it was enough to ________, and their mutual respect gradually grew.</p>
+<label><input type="radio" name="q1" value="a"> get the ball rolling</label>
+</div>
+
+<div class="question">
+<p>2. Despite the fact that the prognosis was bleak, she refused to ________ and continued working, even as her health deteriorated.</p>
+<label><input type="radio" name="q2" value="a"> succumb to the illness</label>
+</div>
+
+<div class="question">
+<p>3. He penned an extraordinary letter to several eminent scientists; one replied, collaboration began — and ________.</p>
+<label><input type="radio" name="q3" value="a"> the rest is history</label><br>
+<label><input type="radio" name="q3" value="b"> the rest became history</label><br>
+<label><input type="radio" name="q3" value="c"> the rest was history</label>
+</div>
+
+<div class="question">
+<p>4. He was eventually ________ investing in the project after concerns were raised.</p>
+<label><input type="radio" name="q4" value="a"> talked out of</label>
+</div>
+
+<div class="question">
+<p>5. The discovery had the potential to ________ and represent an untapped resource with a truly profound impact.</p>
+<label><input type="radio" name="q5" value="a"> revolutionise the field of quantum mechanics</label><br>
+<label><input type="radio" name="q5" value="b"> transform quantum mechanics as a field</label><br>
+<label><input type="radio" name="q5" value="c"> shift the field of quantum mechanics</label>
+</div>
+
+<div class="question">
+<p>6. Before presenting her findings, she was ________, even though she had prior experience.</p>
+<label><input type="radio" name="q6" value="a"> a bag of nerves</label>
+</div>
+
+<div class="question">
+<p>7. Choose the option where ALL combinations are fully natural:</p>
+<label><input type="radio" name="q7" value="a"> pay an exorbitant rent / mutual respect grew / war raged</label><br>
+<label><input type="radio" name="q7" value="b"> pay an exorbitant rent / mutual respect increased / war expanded</label><br>
+<label><input type="radio" name="q7" value="c"> pay a high rent / mutual respect developed / war spread</label>
+</div>
+
+<div class="question">
+<p>8. He has an inflated ego, and people tend to stroke it rather than challenge him.</p>
+<label><input type="radio" name="q8" value="a"> People ignore his behaviour completely.</label><br>
+<label><input type="radio" name="q8" value="b"> People openly criticise him.</label><br>
+<label><input type="radio" name="q8" value="c"> People deliberately praise him.</label>
+</div>
+
+<button onclick="checkAnswers()">Check Answers</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function checkAnswers() {
+    const answers = {
+        q1: "a",
+        q2: "a",
+        q3: "c",
+        q4: "a",
+        q5: "a",
+        q6: "a",
+        q7: "a",
+        q8: "c"
+    };
+
+    let score = 0;
+
+    for (let q in answers) {
+        let selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").textContent =
+        `You got ${score} out of 8 correct`;
+}
+</script>
+
+</body>
+</html>
